@@ -42,6 +42,54 @@ public static class ExcelReportExporter
         File.WriteAllText(filePath, sb.ToString(), Encoding.UTF8);
     }
 
+    public static void ExportTxt(
+        string filePath,
+        string reportTitle,
+        List<string> headers,
+        List<string[]> rows,
+        string preparedBy)
+    {
+        var sb = new StringBuilder();
+
+        sb.AppendLine(CompanyName);
+        sb.AppendLine(reportTitle);
+        sb.AppendLine("Generated On: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+        sb.AppendLine("Prepared By:  " + preparedBy);
+        sb.AppendLine(new string('=', 80));
+        sb.AppendLine();
+
+        // Calculate column widths
+        var colWidths = headers.Select((h, i) =>
+            Math.Max(h.Length, rows.Count > 0 ? rows.Max(r => i < r.Length ? (r[i]?.Length ?? 0) : 0) : 0)
+        ).ToList();
+
+        // Header row
+        for (int i = 0; i < headers.Count; i++)
+            sb.Append(headers[i].PadRight(colWidths[i] + 2));
+        sb.AppendLine();
+        sb.AppendLine(new string('-', colWidths.Sum() + headers.Count * 2));
+
+        // Data rows
+        foreach (var row in rows)
+        {
+            for (int i = 0; i < headers.Count; i++)
+            {
+                string val = i < row.Length ? (row[i] ?? "") : "";
+                sb.Append(val.PadRight(colWidths[i] + 2));
+            }
+            sb.AppendLine();
+        }
+
+        sb.AppendLine();
+        sb.AppendLine(new string('=', 80));
+        sb.AppendLine($"Total Records: {rows.Count}");
+        sb.AppendLine();
+        sb.AppendLine("Prepared By:  " + preparedBy);
+        sb.AppendLine("Signature:    ____________________________");
+
+        File.WriteAllText(filePath, sb.ToString(), Encoding.UTF8);
+    }
+
     private static string EscapeJsonString(string value)
     {
         value = value
