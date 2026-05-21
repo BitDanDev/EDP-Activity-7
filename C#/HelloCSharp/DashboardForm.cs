@@ -835,6 +835,7 @@ public class DashboardForm : Form
                 "InventoryReports");
             string excelFilePath = Path.Combine(folderPath, filePrefix + "_" + timestamp + ".xlsx");
             string jsonFilePath  = Path.Combine(folderPath, filePrefix + "_" + timestamp + ".json");
+            string txtFilePath   = Path.Combine(folderPath, filePrefix + "_" + timestamp + ".txt");
 
             var headers = table.Columns
                 .Cast<DataColumn>()
@@ -856,7 +857,8 @@ public class DashboardForm : Form
                 Directory.CreateDirectory(folderPath);
                 ExcelReportExporter.ExportReport(excelFilePath, reportTitle, headers, rows, _userEmail);
                 ExcelReportExporter.ExportJson(jsonFilePath, reportTitle, headers, rows, _userEmail);
-                return "Report exported successfully:\n" + excelFilePath + "\n" + jsonFilePath;
+                ExcelReportExporter.ExportTxt(txtFilePath, reportTitle, headers, rows, _userEmail);
+                return "Report exported successfully:\n" + excelFilePath + "\n" + jsonFilePath + "\n" + txtFilePath;
             });
 
             MessageBox.Show(
