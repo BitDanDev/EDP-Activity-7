@@ -1,0 +1,14 @@
+C:\Users\Dan\Desktop\C#\HelloCSharp\bin\Debug\net10.0\HelloCSharp.exe
+C:\Users\Dan\Desktop\C#\HelloCSharp\bin\Debug\net10.0\HelloCSharp.deps.json
+C:\Users\Dan\Desktop\C#\HelloCSharp\bin\Debug\net10.0\HelloCSharp.runtimeconfig.json
+C:\Users\Dan\Desktop\C#\HelloCSharp\bin\Debug\net10.0\HelloCSharp.dll
+C:\Users\Dan\Desktop\C#\HelloCSharp\bin\Debug\net10.0\HelloCSharp.pdb
+C:\Users\Dan\Desktop\C#\HelloCSharp\obj\Debug\net10.0\HelloCSharp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Dan\Desktop\C#\HelloCSharp\obj\Debug\net10.0\HelloCSharp.AssemblyInfoInputs.cache
+C:\Users\Dan\Desktop\C#\HelloCSharp\obj\Debug\net10.0\HelloCSharp.AssemblyInfo.cs
+C:\Users\Dan\Desktop\C#\HelloCSharp\obj\Debug\net10.0\HelloCSharp.csproj.CoreCompileInputs.cache
+C:\Users\Dan\Desktop\C#\HelloCSharp\obj\Debug\net10.0\HelloCSharp.dll
+C:\Users\Dan\Desktop\C#\HelloCSharp\obj\Debug\net10.0\refint\HelloCSharp.dll
+C:\Users\Dan\Desktop\C#\HelloCSharp\obj\Debug\net10.0\HelloCSharp.pdb
+C:\Users\Dan\Desktop\C#\HelloCSharp\obj\Debug\net10.0\HelloCSharp.genruntimeconfig.cache
+C:\Users\Dan\Desktop\C#\HelloCSharp\obj\Debug\net10.0\ref\HelloCSharp.dll
