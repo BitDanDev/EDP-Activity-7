@@ -11,6 +11,9 @@ public class MainForm : Form
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
 
+        // BLUE THEME
+        BackColor = Color.FromArgb(230, 240, 255);
+
         int formWidth = ClientSize.Width;
         int centerX = formWidth / 2;
 
@@ -19,6 +22,8 @@ public class MainForm : Form
             Text = "Choose an option",
             AutoSize = true,
             Font = new Font("Segoe UI", 18, FontStyle.Bold),
+            ForeColor = Color.DarkBlue,
+            BackColor = Color.Transparent,
             Top = 45
         };
         lblTitle.Left = centerX - (lblTitle.PreferredWidth / 2);
@@ -28,6 +33,8 @@ public class MainForm : Form
             Text = "Sign in to continue or create a new account",
             AutoSize = true,
             Font = new Font("Segoe UI", 11, FontStyle.Regular),
+            ForeColor = Color.MidnightBlue,
+            BackColor = Color.Transparent,
             Top = 100
         };
         lblSubtitle.Left = centerX - (lblSubtitle.PreferredWidth / 2);
@@ -44,8 +51,14 @@ public class MainForm : Form
             Left = buttonsLeft,
             Top = 160,
             Width = buttonWidth,
-            Height = buttonHeight
+            Height = buttonHeight,
+            BackColor = Color.RoyalBlue,
+            ForeColor = Color.White,
+            FlatStyle = FlatStyle.Flat,
+            Font = new Font("Segoe UI", 10, FontStyle.Bold)
         };
+
+        btnSignUp.FlatAppearance.BorderSize = 0;
 
         var btnLogin = new Button
         {
@@ -53,14 +66,22 @@ public class MainForm : Form
             Left = buttonsLeft + buttonWidth + buttonSpacing,
             Top = 160,
             Width = buttonWidth,
-            Height = buttonHeight
+            Height = buttonHeight,
+            BackColor = Color.DodgerBlue,
+            ForeColor = Color.White,
+            FlatStyle = FlatStyle.Flat,
+            Font = new Font("Segoe UI", 10, FontStyle.Bold)
         };
+
+        btnLogin.FlatAppearance.BorderSize = 0;
 
         var lblAboutTitle = new Label
         {
             Text = "About the Program",
             AutoSize = true,
             Font = new Font("Segoe UI", 15, FontStyle.Bold),
+            ForeColor = Color.DarkBlue,
+            BackColor = Color.Transparent,
             Top = 285
         };
         lblAboutTitle.Left = centerX - (lblAboutTitle.PreferredWidth / 2);
@@ -75,6 +96,9 @@ public class MainForm : Form
             ReadOnly = true,
             ScrollBars = ScrollBars.Vertical,
             Font = new Font("Segoe UI", 10),
+            BackColor = Color.White,
+            ForeColor = Color.Black,
+            BorderStyle = BorderStyle.FixedSingle,
             Text =
                 "This program is an inventory system that helps manage products, " +
                 "monitor available stocks, and track sold items.\r\n\r\n" +

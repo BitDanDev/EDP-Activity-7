@@ -354,7 +354,7 @@ public class DashboardForm : Form
 
         var btnGenerateReport = new Button
         {
-            Text = "Export Excel",
+            Text = "Export Report",
             Left = 975,
             Top = 855,
             Width = 120,
@@ -829,12 +829,12 @@ public class DashboardForm : Form
 
             string reportTitle = cmbReportType.Text;
             string filePrefix = reportTitle.Replace(" ", "_");
+            string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
             string folderPath = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
                 "InventoryReports");
-            string filePath = Path.Combine(
-                folderPath,
-                filePrefix + "_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".xlsx");
+            string excelFilePath = Path.Combine(folderPath, filePrefix + "_" + timestamp + ".xlsx");
+            string jsonFilePath  = Path.Combine(folderPath, filePrefix + "_" + timestamp + ".json");
 
             var headers = table.Columns
                 .Cast<DataColumn>()
@@ -854,8 +854,9 @@ public class DashboardForm : Form
             string message = await Task.Run(() =>
             {
                 Directory.CreateDirectory(folderPath);
-                ExcelReportExporter.ExportReport(filePath, reportTitle, headers, rows, _userEmail);
-                return "Report exported successfully:\n" + filePath;
+                ExcelReportExporter.ExportReport(excelFilePath, reportTitle, headers, rows, _userEmail);
+                ExcelReportExporter.ExportJson(jsonFilePath, reportTitle, headers, rows, _userEmail);
+                return "Report exported successfully:\n" + excelFilePath + "\n" + jsonFilePath;
             });
 
             MessageBox.Show(

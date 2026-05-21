@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "MQANF6Lu2bI=",
+  "dgSpecHash": "xITo7aRZU9w=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Dan\\Desktop\\C#\\HelloCSharp\\HelloCSharp.csproj",
+  "projectFilePath": "C:\\Users\\Dan\\EDP-Activity-7\\C#\\HelloCSharp\\HelloCSharp.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Dan\\.nuget\\packages\\bouncycastle.cryptography\\2.6.2\\bouncycastle.cryptography.2.6.2.nupkg.sha512",
     "C:\\Users\\Dan\\.nuget\\packages\\epplus\\7.4.2\\epplus.7.4.2.nupkg.sha512",
