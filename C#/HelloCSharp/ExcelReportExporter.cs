@@ -1,4 +1,5 @@
 using System.Drawing;
+using System.Text;
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing.Chart;
 using OfficeOpenXml.Style;
@@ -6,6 +7,51 @@ using OfficeOpenXml.Style;
 public static class ExcelReportExporter
 {
     private const string CompanyName = "Dan and Babycakes Corporation";
+
+    public static void ExportJson(
+        string filePath,
+        string reportTitle,
+        List<string> headers,
+        List<string[]> rows,
+        string preparedBy)
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine("{");
+        sb.AppendLine($"  \"reportTitle\": {EscapeJsonString(reportTitle)},");
+        sb.AppendLine($"  \"company\": {EscapeJsonString(CompanyName)},");
+        sb.AppendLine($"  \"generatedOn\": {EscapeJsonString(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"))},");
+        sb.AppendLine($"  \"preparedBy\": {EscapeJsonString(preparedBy)},");
+        sb.AppendLine($"  \"totalRecords\": {rows.Count},");
+        sb.AppendLine("  \"records\": [");
+
+        for (int i = 0; i < rows.Count; i++)
+        {
+            sb.AppendLine("    {");
+            for (int j = 0; j < headers.Count; j++)
+            {
+                string comma = (j < headers.Count - 1) ? "," : "";
+                sb.AppendLine($"      {EscapeJsonString(headers[j])}: {EscapeJsonString(rows[i][j])}{comma}");
+            }
+            string rowComma = (i < rows.Count - 1) ? "," : "";
+            sb.AppendLine("    }" + rowComma);
+        }
+
+        sb.AppendLine("  ]");
+        sb.AppendLine("}");
+
+        File.WriteAllText(filePath, sb.ToString(), Encoding.UTF8);
+    }
+
+    private static string EscapeJsonString(string value)
+    {
+        value = value
+            .Replace("\\", "\\\\")
+            .Replace("\"", "\\\"")
+            .Replace("\r", "\\r")
+            .Replace("\n", "\\n")
+            .Replace("\t", "\\t");
+        return "\"" + value + "\"";
+    }
 
     public static void ExportReport(
         string filePath,
